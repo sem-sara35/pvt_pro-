@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVT _ pression de Bulle</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs"></div>
+    
+    <div class="container">
+        <header class="glass-header">
+            <div class="logo-area">
+                <span class="icon">⌬</span>
+                <h1>PVT<span>Pro</span></h1>
+            </div>
+            <p>Calculateur de Pression de Bulle Haute Précision</p>
+        </header>
+
+        <div class="main-layout">
+            <aside class="glass-panel input-panel">
+                <h2><span class="step-num">1</span> Données d'Entrée</h2>
+                
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Température (T)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="temp" value="250">
+                            <select id="temp-unit"><option value="F">°F</option><option value="C">°C</option></select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Rapport Gaz/Huile (R_s)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="rs" value="751">
+                            <select id="rs-unit"><option value="scf/stb">scf/stb</option><option value="m3/m3">m³/m³</option></select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Gravité API</label>
+                        <input type="number" id="api" value="47.1" class="full-input">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Densité Gaz (gamma_g)</label>
+                        <input type="number" id="yg" value="0.851" class="full-input">
+                    </div>
+                </div>
+
+                <div class="settings-divider"></div>
+
+                <div class="input-group">
+                    <label class="accent-label">Unité de Résultat</label>
+                    <select id="pb-output-unit" class="select-premium">
+                        <option value="psig">psig (Pounds/sq in)</option>
+                        <option value="bar">bar (Metric)</option>
+                        <option value="atm">atm (Atmospheres)</option>
+                    </select>
+                </div>
+
+                <button id="calculate-btn" class="btn-pro">
+                    <span>Calculer les Modèles</span>
+                    <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </aside>
+
+            <main class="results-area">
+                <div class="section-header">
+                    <h2><span class="step-num">2</span> Analyse Comparative</h2>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card" style="--delay: 0.1s">
+                        <div class="card-header">
+                            <h3>Standing</h3>
+                            <span class="year">1947</span>
+                        </div>
+                        <div class="value-display">
+                            <span id="res-standing" class="number">---</span>
+                            <span class="unit-label">psig</span>
+                        </div>
+                        <div class="error-footer">
+                            <span class="aae-label">Précision (AAE)</span>
+                            <span class="aae-value">7.4%</span>
+                        </div>
+                    </div>
+
+                    <div class="result-card featured" style="--delay: 0.2s">
+                        <div class="card-header">
+                            <h3>Glaso</h3>
+                            <span class="year">1980</span>
+                        </div>
+                        <div class="value-display">
+                            <span id="res-glaso" class="number">---</span>
+                            <span class="unit-label">psig</span>
+                        </div>
+                        <div class="error-footer">
+                            <span class="aae-label">Précision (AAE)</span>
+                            <span class="aae-value highlight">5.03%</span>
+                        </div>
+                    </div>
+
+                    <div class="result-card" style="--delay: 0.3s">
+                        <div class="card-header">
+                            <h3>El Marhoun</h3>
+                            <span class="year">1988</span>
+                        </div>
+                        <div class="value-display">
+                            <span id="res-marhoun" class="number">---</span>
+                            <span class="unit-label">psig</span>
+                        </div>
+                        <div class="error-footer">
+                            <span class="aae-label">Précision (AAE)</span>
+                            <span class="aae-value">~4.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="result-card" style="--delay: 0.4s">
+                        <div class="card-header">
+                            <h3>Petrosky-F.</h3>
+                            <span class="year">1993</span>
+                        </div>
+                        <div class="value-display">
+                            <span id="res-petrosky" class="number">---</span>
+                            <span class="unit-label">psig</span>
+                        </div>
+                        <div class="error-footer">
+                            <span class="aae-label">Précision (AAE)</span>
+                            <span class="aae-value">~3.3%</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
